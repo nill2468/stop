@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先別滑 Reels 攔截站</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+/* VOICE: playful, deadpan, a little rude — like a friend snatching your phone
+   IDEA: a road barrier / toll gate you must clear before entering Reels
+   PICTURE: the challenge card itself, big and tactile, sticker-style
+   COLOUR and TYPE: hazard yellow + poop brown + hot pink accent; Huninn rounded titles, Noto Sans TC body
+   LAYOUT: one centered column, hazard stripe on top, phone-first */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1f140b);--ink:light-dark(#2b1a0e,#ffe7a3);--card:light-dark(#fffaf0,#2e1f10);--pink:#ff4f81;--soft:light-dark(#6b5440,#d9c38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,40px) max(5vw,16px)}
+.hazard{height:16px;background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--bg) 14px 28px)}
+.top{max-width:640px;margin:0 auto;padding-bottom:4px}
+h1,h2,h3{font-family:Huninn,"Noto Sans TC",sans-serif;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(44px,10vw,64px);margin:0;line-height:1.05}
+.top p{margin:6px 0 0;font-size:17px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:3px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:640px;margin:0 auto}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:clamp(20px,5vw,32px)}
+h2{font-size:26px;margin:.2em 0 .6em}.big{font-size:clamp(28px,6.5vw,40px)}h3{font-size:22px}
+.kicker{margin:0;font-weight:700;color:var(--pink)}
+.btn{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:8px 18px;border:3px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--pink);color:#fff}.btn:active{transform:translate(2px,2px)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.link{display:block;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;margin-top:14px;min-height:44px;padding:0;cursor:pointer}
+.small{font-size:14px;color:var(--soft)}
+.q{font-size:clamp(30px,8vw,44px);font-weight:900;margin:8px 0;line-height:1.3}.q span{font-size:.6em}
+.q.sm{font-size:20px;font-weight:700;line-height:1.6}
+mark{background:#b8f2a0;color:#1b3a10;border-radius:4px}
+input,textarea{font:inherit;font-size:20px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:light-dark(#fff,#1a1008);color:var(--ink);min-height:48px;width:100%}
+#ans{flex:1;width:auto}.sq{width:52px;padding:0}
+.canwrap{position:relative;width:max-content;max-width:100%}
+canvas{display:block;background:#fffdf5;border:3px dashed var(--ink);border-radius:16px;touch-action:none}
+.cd{position:absolute;top:6px;right:14px;font-size:44px;font-weight:900;color:var(--pink)}
+.huge{font-size:clamp(64px,20vw,120px);font-weight:900;line-height:1;margin:12px 0;text-align:center;font-variant-numeric:tabular-nums}
+.stare svg{width:min(240px,70%);display:block;margin:0 auto}
+.pp{animation:look 4s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translate(0,0)}30%{transform:translate(-6px,-2px)}60%{transform:translate(6px,2px)}}
+@media (prefers-reduced-motion:reduce){.pp{animation:none}}
+.bar{height:20px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .1s linear}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:14px}.stat b{display:block;font-size:28px;line-height:1.2}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--soft)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps>li{margin-bottom:14px}.steps ol li{margin-bottom:6px}
+code{background:light-dark(#fff3c4,#3d2a14);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="hazard"></div>
+<header class="band top">
+  <h1>先別滑！</h1>
+  <p>Reels／Threads 攔截站：過一關，才能回去滑。</p>
+  <nav><a href="#play" data-v="play">挑戰</a><a href="#log" data-v="log">我的紀錄</a><a href="#setup" data-v="setup">iPhone 設定</a></nav>
+</header>
+<main>
+  <section id="v-play" class="band"><div class="card" id="stage"></div></section>
+
+  <section id="v-log" class="band" hidden><div class="card">
+    <h2>我的實測紀錄</h2>
+    <div class="stats" id="stats"></div>
+    <div class="scroll"><table class="stack" id="tb"></table></div>
+    <div class="row"><button class="btn" id="cp">複製成 CSV</button><button class="btn" id="del">清除紀錄</button></div>
+    <textarea id="csvbox" rows="5" hidden aria-label="CSV 內容"></textarea>
+    <p class="small" id="lm">紀錄只存在這支手機的這個瀏覽器裡。報告前記得先複製出來。</p>
+  </div></section>
+
+  <section id="v-setup" class="band" hidden><div class="card">
+    <h2>iPhone 設定：打開 IG 或 Threads 就先跳出挑戰</h2>
+    <p>用 iPhone 內建的「捷徑」App，設定一次大約 10 分鐘。動作名稱可能會因 iOS 版本略有不同。</p>
+    <ol class="steps">
+      <li><b>先記下網址。</b>這個頁面的網址後面加上 <code>#ig</code> 或 <code>#threads</code>，例如 <code>https://你的帳號.github.io/stop-scrolling/#threads</code>。加了之後，紀錄會寫是從哪個 App 被攔下來的。</li>
+      <li><b>新增自動化。</b>「捷徑」→ 下方「自動化」→ 右上「＋」→「App」→ 選 Instagram、勾「已打開」→ 選「立即執行」→ 下一步 →「新增空白自動化」。</li>
+      <li><b>依序加入這些動作：</b>
+        <ol type="a">
+          <li>「取得檔案」：位置選「捷徑」資料夾，路徑打 <code>ig_last.txt</code>，關掉「找不到時顯示錯誤」。</li>
+          <li>「如果」：「檔案」「有任何值」。在這個「如果」裡面放：
+            <br>・「取得日期之間的時間」：從「檔案」到「目前日期」，單位選「分鐘」。
+            <br>・再一個「如果」：「日期之間的時間」「小於」<code>20</code>，裡面放「停止此捷徑」。</li>
+          <li>在最外層「結束如果」之後加「文字」，內容放變數「目前日期」；再加「儲存檔案」：存到「捷徑」資料夾，路徑 <code>ig_last.txt</code>，關掉「詢問儲存位置」，打開「覆寫」。</li>
+          <li>「打開 URL」：貼上結尾是 <code>#ig</code> 的網址。</li>
+          <li>（選用）「開始計時器」：<code>20</code> 分鐘。時間到手機會響，提醒你額度用完了。</li>
+        </ol>
+      </li>
+      <li><b>Threads 再做一次。</b>重複第 2、3 步，App 改選 Threads，最後的網址改成結尾 <code>#threads</code>。檔名一樣用 <code>ig_last.txt</code>，兩個 App 就會共用同一個額度。</li>
+      <li><b>改成你的額度。</b>兩個 <code>20</code> 就是你自訂的時間：過關後 20 分鐘內再開 IG 不會被攔，20 分鐘後計時器響。</li>
+      <li><b>測試。</b>打開 IG 或 Threads，應該會先被帶到這裡。過關後直接切回去就好。甩手機和開合跳第一次會問「動作與方向」權限，請按允許。</li>
+    </ol>
+    <h3>這一版做不到的事（也是報告素材）</h3>
+    <p>iPhone 只讓捷徑知道「App 被打開了」，分不出你在 IG 看 Reels 還是回訊息，也不知道你在 App 裡待了多久，所以只能用「額度到了計時器響」來近似「滑太久就打斷」。</p>
+  </div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s), st=$('#stage');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem('rg-log')||'[]')}catch(e){LOG=[]}
+const save=()=>{try{localStorage.setItem('rg-log',JSON.stringify(LOG))}catch(e){}};
+const NAMES={math:'國中數學',draw:'畫畫要夠像',jump:'開合跳 10 下',shake:'甩手機 30 秒',type:'打字懺悔',stare:'盯大便 30 秒'};
+const APPS={ig:'Instagram',threads:'Threads'};let APP='直接打開';
+async function askMotion(){
+  if(typeof DeviceMotionEvent==='undefined')return false;
+  if(typeof DeviceMotionEvent.requestPermission==='function'){try{return(await DeviceMotionEvent.requestPermission())==='granted'}catch(e){return false}}
+  return true;
+}
+function listenMotion(cb){let got=false;const h=e=>{got=true;cb(e)};window.addEventListener('devicemotion',h);return{stop:()=>window.removeEventListener('devicemotion',h),got:()=>got}}
+const NOPERM='沒拿到動作感測權限。到「設定 › Safari › 進階 › 動作與方向取用」打開後重新整理。';
+const POOP='M60 240 C28 240 28 198 62 195 C44 178 60 148 92 152 C80 128 104 104 132 112 C130 90 150 72 166 58 C170 80 186 94 186 112 C212 108 230 132 216 152 C246 150 260 182 240 196 C272 200 272 240 240 240 Z';
+const SHAPES=[{n:'一坨大便',d:POOP},{n:'一坨大便',d:POOP},
+ {n:'一顆愛心',d:'M150 260 C60 200 30 150 60 105 C90 60 140 75 150 110 C160 75 210 60 240 105 C270 150 240 200 150 260 Z'},
+ {n:'一顆星星',d:'M150 35 L178 115 L262 117 L195 168 L220 250 L150 202 L80 250 L105 168 L38 117 L122 115 Z'},
+ {n:'一道閃電',d:'M170 30 L80 165 L140 165 L120 270 L220 120 L155 120 Z'}];
+const POOP_SVG=`<svg viewBox="0 0 300 300" aria-hidden="true"><path d="${POOP}" fill="#7a4a22" stroke="#2b1a0e" stroke-width="5"/><circle cx="122" cy="182" r="17" fill="#fff"/><circle cx="180" cy="182" r="17" fill="#fff"/><g class="pp"><circle cx="122" cy="184" r="7" fill="#2b1a0e"/><circle cx="180" cy="184" r="7" fill="#2b1a0e"/></g><path d="M128 216 Q151 232 174 216" stroke="#2b1a0e" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+let cur=null,timers=[],cleanup=null;
+const stopAll=()=>{timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[];if(cleanup){cleanup();cleanup=null}};
+
+function home(){
+  stopAll();
+  st.innerHTML=`<p class="kicker">${APP==='直接打開'?'你又想滑手機了？':'偵測到你打開了 '+APP}</p><h2 class="big">先過一關，再回去滑。</h2>
+  <button class="btn main" id="go">抽一個挑戰</button>
+  <p class="small">或指定一個來試玩：</p><div class="chips">${Object.keys(NAMES).map(k=>`<button class="chip" data-k="${k}">${NAMES[k]}</button>`).join('')}</div>`;
+  $('#go').onclick=()=>start(pick(Object.keys(NAMES)));
+  st.querySelectorAll('.chip').forEach(b=>b.onclick=()=>start(b.dataset.k));
+}
+function frame(title,sub,body){
+  st.innerHTML=`<p class="kicker">挑戰：${title}</p><h2>${sub}</h2><div id="cb">${body}</div><button class="link" id="skip">跳過（會被記錄下來喔）</button>`;
+  $('#skip').onclick=()=>finish('跳過');
+}
+function start(k){stopAll();cur={k,t0:Date.now()};({math,draw:drawC,jump,shake,type:typeC,stare})[k]()}
+function finish(res){
+  stopAll();
+  const e={t:Date.now(),app:APP,k:cur.k,res,sec:Math.round((Date.now()-cur.t0)/1000),after:'未選'};LOG.push(e);save();
+  const ok=res==='通過';
+  st.innerHTML=`<p class="kicker">${ok?'通關':'嗯……'}</p><h2 class="big">${ok?pick(['你的大腦暫時沒有爛掉。','恭喜，前額葉上線了。','剛剛那幾秒，注意力是你自己的。']):pick(['沒關係，軟弱也是一種數據。','已記錄，報告會用到的。'])}</h2>
+  <p>花了 ${e.sec} 秒。現在你想：</p><div class="row"><button class="btn" id="back">回去滑</button><button class="btn main" id="stop">不滑了，放下手機</button></div>`;
+  $('#back').onclick=()=>{e.after='回去滑';save();st.innerHTML=`<h2>好，切回去吧。</h2><p>額度用完時，計時器會再叫你。</p><button class="btn" id="h">回首頁</button>`;$('#h').onclick=home};
+  $('#stop').onclick=()=>{e.after='不滑了';save();st.innerHTML=`<h2 class="big">帥。</h2><p>這次算進「成功停下來」。</p><button class="btn" id="h">回首頁</button>`;$('#h').onclick=home};
+}
+
+function math(){
+  let tries=0;
+  const gen=()=>{const k=R(0,3);
+    if(k===0){const x=R(-9,9),a=R(2,9),b=R(1,20)*(Math.random()<.5?-1:1),c=a*x+b;return{q:`${a}x ${b<0?'−':'+'} ${Math.abs(b)} = ${c}<br><span>x = ?</span>`,a:x}}
+    if(k===1){const a=R(-15,-2),c=R(2,6),b=R(-12,12);return{q:`(${a}) × ${c} − (${b}) = ?`,a:a*c-b}}
+    if(k===2){const n=R(11,19);return Math.random()<.5?{q:`${n}² = ?`,a:n*n}:{q:`√${n*n} = ?`,a:n}}
+    const a=R(2,9),b=R(2,9),m=R(2,9);return{q:`${a} : ${b} = x : ${b*m}<br><span>x = ?</span>`,a:a*m}};
+  let Q=gen();
+  frame('國中數學','解出來才能走。','');
+  const render=msg=>{
+    $('#cb').innerHTML=`<p class="q">${Q.q}</p><div class="row"><button class="btn sq" id="neg" aria-label="正負號">±</button><input id="ans" inputmode="numeric" autocomplete="off" aria-label="答案"><button class="btn main" id="ok">送出</button></div><p id="msg" class="small">${msg||''}</p>`;
+    const inp=$('#ans');
+    $('#neg').onclick=()=>{inp.value=inp.value.startsWith('-')?inp.value.slice(1):'-'+inp.value;inp.focus()};
+    const sub=()=>{const v=inp.value.trim().replace('−','-');
+      if(v!==''&&Number(v)===Q.a){finish('通過');return}
+      tries++;
+      if(tries>=3){tries=0;Q=gen();render('錯三次，換一題。')}
+      else $('#msg').textContent=pick(['不對喔。','再想一下。','會考不會這樣放過你。'])+`（還有 ${3-tries} 次）`};
+    $('#ok').onclick=sub;inp.onkeydown=e=>{if(e.key==='Enter')sub()};
+  };
+  render();
+}
+
+function samplePath(d,n){
+  const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  s.style.cssText='position:absolute;width:0;height:0';p.setAttribute('d',d);s.appendChild(p);document.body.appendChild(s);
+  const L=p.getTotalLength(),out=[];for(let i=0;i<n;i++){const q=p.getPointAtLength(L*i/n);out.push([q.x,q.y])}
+  s.remove();return out;
+}
+function drawC(){
+  const sh=pick(SHAPES),mem=Math.random()<.4,need=mem?60:75;
+  frame('畫畫要夠像',`畫${sh.n}，${mem?'憑記憶畫':'沿著淡淡的虛線描'}。`,
+   `<div class="canwrap"><canvas id="cv"></canvas><div id="cd" class="cd"></div></div><div class="row"><button class="btn" id="clr">重畫</button><button class="btn main" id="jd">評分</button></div><p id="msg" class="small">${mem?'圖只出現 3 秒，看清楚。':'描得越準越好，亂畫會被扣分。'}要 ${need} 分才過。</p>`);
+  const cv=$('#cv'),ctx=cv.getContext('2d'),W=Math.min(340,$('#cb').clientWidth-6),dpr=window.devicePixelRatio||1,sc=W/300;
+  cv.width=W*dpr;cv.height=W*dpr;cv.style.width=cv.style.height=W+'px';ctx.setTransform(dpr*sc,0,0,dpr*sc,0,0);
+  const P=new Path2D(sh.d),ref=samplePath(sh.d,90),refD=samplePath(sh.d,300);
+  let strokes=[],guide=!mem,judged=false,down=false;
+  const paint=over=>{ctx.clearRect(0,0,300,300);
+    if(guide||over){ctx.save();ctx.setLineDash(over?[]:[6,8]);ctx.lineWidth=over?4:3;ctx.strokeStyle=over?'#ff4f81':'rgba(122,74,34,.5)';ctx.stroke(P);ctx.restore()}
+    ctx.lineWidth=6;ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#5a3416';
+    strokes.forEach(s=>{ctx.beginPath();s.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke()})};
+  if(mem){paint();let n=3;$('#cd').textContent=n;const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);guide=false;$('#cd').textContent='';paint()}else $('#cd').textContent=n},1000);timers.push(iv)}else paint();
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc]};
+  cv.onpointerdown=e=>{if(judged)return;down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}strokes.push([pos(e)]);paint()};
+  cv.onpointermove=e=>{if(!down)return;strokes[strokes.length-1].push(pos(e));paint()};
+  cv.onpointerup=cv.onpointercancel=()=>{down=false};
+  const reset=()=>{strokes=[];judged=false;$('#jd').textContent='評分';paint()};
+  $('#clr').onclick=reset;
+  $('#jd').onclick=()=>{
+    if(judged){reset();return}
+    const pts=[];strokes.forEach(s=>{for(let i=0;i<s.length;i++){if(i){const a=s[i-1],b=s[i],dd=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=4;t<dd;t+=4)pts.push([a[0]+(b[0]-a[0])*t/dd,a[1]+(b[1]-a[1])*t/dd])}pts.push(s[i])}});
+    if(pts.length<20){$('#msg').textContent='你根本還沒畫吧。';return}
+    const tol=mem?24:16,near=(p,arr,t)=>arr.some(q=>(p[0]-q[0])**2+(p[1]-q[1])**2<t*t);
+    const cov=ref.filter(r=>near(r,pts,tol)).length/ref.length,prec=pts.filter(p=>near(p,refD,tol*1.3)).length/pts.length;
+    const score=Math.round(cov*60+prec*40),pass=score>=need&&cov>=(mem?.55:.7);
+    judged=true;paint(true);
+    if(pass){$('#msg').textContent=`像度 ${score} 分。`+pick(['畢卡索看了會沉默。','這個很可以。','老師給你蓋章。']);timers.push(setTimeout(()=>finish('通過'),1800))}
+    else{$('#msg').textContent=`像度 ${score} 分，要 ${need} 分才過。粉紅線是標準答案。`;$('#jd').textContent='再畫一次'}
+  };
+}
+
+function mkBeep(){let ac=null;try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  return{beep:f=>{if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);o.start();o.stop(ac.currentTime+.3)}catch(e){}},close:()=>{try{ac&&ac.close()}catch(e){}}}}
+function jump(){
+  frame('開合跳 10 下','手機拿在手上或放口袋，開始跳。',`<p class="huge" id="n">0</p><div class="row"><button class="btn main" id="s">開始（要允許動作感測）</button></div><p id="msg" class="small">每落地一次算一下，跳滿 10 下過關。</p>`);
+  $('#s').onclick=async()=>{
+    const au=mkBeep(),ok=await askMotion();
+    if(!ok){au.close();$('#msg').textContent=NOPERM+' 先改用跟拍子跳。';timers.push(setTimeout(()=>jumpBeat(),1800));return}
+    $('#s').hidden=true;let cnt=0,lastT=0;const n=$('#n');
+    const m=listenMotion(e=>{if(cnt>=10)return;const g=e.accelerationIncludingGravity||{},mag=Math.hypot(g.x||0,g.y||0,g.z||0),now=Date.now();
+      if(mag>17&&now-lastT>650){lastT=now;cnt++;n.textContent=cnt;au.beep(cnt>=10?880:520);if(cnt>=10)timers.push(setTimeout(()=>finish('通過'),500))}});
+    cleanup=()=>{m.stop();au.close()};
+    timers.push(setTimeout(()=>{if(!m.got()){$('#msg').textContent='讀不到感測器，改用跟拍子跳。';m.stop();timers.push(setTimeout(()=>jumpBeat(),1500))}},2500));
+  };
+}
+function jumpBeat(){
+  stopAll();
+  $('#cb').innerHTML=`<p class="huge" id="n">準備</p><div class="row"><button class="btn main" id="s">開始（會有聲音）</button></div><p class="small">跟著拍子跳，最後誠實回報。</p>`;
+  $('#s').onclick=()=>{
+    $('#s').hidden=true;const au=mkBeep(),beep=au.beep;cleanup=au.close;
+    let i=0;const n=$('#n');n.textContent='預備';
+    const iv=setInterval(()=>{i++;n.textContent=i;beep(i===10?880:520);
+      if(i>=10){clearInterval(iv);timers.push(setTimeout(()=>{$('#cb').innerHTML=`<h3>你真的有跳嗎？</h3><div class="row"><button class="btn main" id="y">有，跳了 10 下</button><button class="btn" id="no">沒有……</button></div>`;$('#y').onclick=()=>finish('通過');$('#no').onclick=()=>finish('沒跳')},900))}},1200);
+    timers.push(iv);
+  };
+}
+
+function shake(){
+  frame('甩手機 30 秒','握緊手機用力甩，停下來就不算。',`<div class="bar"><i id="bar"></i></div><p class="huge" id="c">30</p><div class="row"><button class="btn main" id="s">開始（要允許動作感測）</button></div><p id="msg" class="small">握緊，別甩飛。</p>`);
+  $('#s').onclick=async()=>{
+    const ok=await askMotion();
+    if(!ok){$('#msg').textContent=NOPERM;return}
+    $('#s').hidden=true;let last=0,done=0;
+    const m=listenMotion(e=>{const a=e.acceleration;let mag;
+      if(a&&a.x!=null)mag=Math.hypot(a.x,a.y,a.z);else{const g=e.accelerationIncludingGravity||{};mag=Math.abs(Math.hypot(g.x||0,g.y||0,g.z||0)-9.8)}
+      if(mag>10)last=Date.now()});
+    cleanup=()=>m.stop();
+    const iv=setInterval(()=>{
+      if(Date.now()-last<350){done+=.1;$('#msg').textContent='很好，繼續甩！'}else if(done>0)$('#msg').textContent='停了？計時暫停。';
+      $('#c').textContent=Math.ceil(Math.max(0,30-done));$('#bar').style.width=Math.min(100,done/30*100)+'%';
+      if(done>=30)finish('通過')},100);
+    timers.push(iv);
+    timers.push(setTimeout(()=>{if(!m.got())$('#msg').textContent='讀不到感測器，這台裝置可能不支援，可以按「跳過」。'},2500));
+  };
+}
+
+function typeC(){
+  const s=pick(['我承認我已經滑太久了，我的大腦正在變成果凍。','再看一支就睡，是我今天說的第七個謊。','演算法比我媽還了解我，這樣不對。','我的注意力不是免費的，它是我的。']);
+  frame('打字懺悔','一字不差打出來（不能貼上）。',`<p class="q sm" id="tg"></p><textarea id="ti" rows="3" aria-label="輸入懺悔"></textarea><p id="msg" class="small"></p>`);
+  const tg=$('#tg'),ti=$('#ti');
+  const show=()=>{const v=ti.value;let k=0;while(k<v.length&&k<s.length&&v[k]===s[k])k++;tg.innerHTML=`<mark>${esc(s.slice(0,k))}</mark>${esc(s.slice(k))}`;if(v.trim()===s)finish('通過')};
+  ti.onpaste=e=>{e.preventDefault();$('#msg').textContent='貼上？被我抓到了。'};
+  ti.oninput=show;show();
+}
+
+function stare(){
+  frame('盯大便 30 秒','什麼都不要碰，盯著它就好。',`<div class="stare">${POOP_SVG}</div><p class="huge" id="c">30</p><p id="msg" class="small">碰到螢幕或切走就重來。</p>`);
+  let left=30;const c=$('#c');
+  const reset=why=>{left=30;c.textContent=left;$('#msg').textContent=why};
+  const pd=e=>{if(e.target.id!=='skip')reset(pick(['你動了，重來。','手放下，重來。','這就叫抑制控制，重來。']))};
+  const vc=()=>{if(document.hidden)reset('你偷偷切走了，重來。')};
+  document.addEventListener('pointerdown',pd);document.addEventListener('visibilitychange',vc);
+  cleanup=()=>{document.removeEventListener('pointerdown',pd);document.removeEventListener('visibilitychange',vc)};
+  const iv=setInterval(()=>{left--;c.textContent=left;if(left<=0)finish('通過')},1000);timers.push(iv);
+}
+
+const fmt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+function renderLog(){
+  const n=LOG.length,pass=LOG.filter(e=>e.res==='通過').length,stop=LOG.filter(e=>e.after==='不滑了').length,avg=n?Math.round(LOG.reduce((a,e)=>a+e.sec,0)/n):0;
+  const pc=x=>n?Math.round(x/n*100)+'%':'—';
+  const by=a=>{const L=LOG.filter(e=>e.app===a),s=L.filter(e=>e.after==='不滑了').length;return`${L.length} 次<small style="display:block;font-size:13px;font-weight:400">其中 ${L.length?Math.round(s/L.length*100):0}% 選擇不滑了</small>`};
+  $('#stats').innerHTML=[['被攔下',n+' 次'],['通過率',pc(pass)],['選擇不滑了',pc(stop)],['平均花費',avg+' 秒'],['Instagram',by('Instagram')],['Threads',by('Threads')]].map(([a,b])=>`<div class="stat">${a}<b>${b}</b></div>`).join('');
+  $('#tb').innerHTML=n?`<thead><tr><th>時間</th><th>來源</th><th>挑戰</th><th>結果</th><th>秒數</th><th>之後</th></tr></thead><tbody>${LOG.slice().reverse().map(e=>`<tr><td class="n">${fmt(e.t)}</td><td>${esc(e.app||'直接打開')}</td><td>${esc(NAMES[e.k]||e.k)}</td><td>${esc(e.res)}</td><td class="n">${Number(e.sec)||0}</td><td>${esc(e.after)}</td></tr>`).join('')}</tbody>`:`<tbody><tr><td>還沒有紀錄。去玩一次挑戰吧。</td></tr></tbody>`;
+}
+const csv=()=>['時間,來源,挑戰,結果,秒數,之後',...LOG.map(e=>[fmt(e.t),e.app||'直接打開',NAMES[e.k]||e.k,e.res,e.sec,e.after].join(','))].join('\n');
+$('#cp').onclick=()=>{const txt=csv();
+  const fb=()=>{const b=$('#csvbox');b.hidden=false;b.value=txt;b.select();$('#lm').textContent='無法自動複製，請手動全選上面的文字複製。'};
+  try{navigator.clipboard.writeText(txt).then(()=>{$('#lm').textContent='已複製，可以貼到試算表。'},fb)}catch(e){fb()}};
+let delArm=false;
+$('#del').onclick=()=>{if(!delArm){delArm=true;$('#del').textContent='再按一次確認清除';return}
+  delArm=false;LOG=[];save();$('#del').textContent='清除紀錄';renderLog();$('#lm').textContent='紀錄已清除。'};
+
+const route=()=>{let h=(location.hash||'').slice(1);
+  if(APPS[h]){APP=APPS[h];h='play';home()}
+  if(!['play','log','setup'].includes(h))h='play';
+  ['play','log','setup'].forEach(v=>{$('#v-'+v).hidden=v!==h});
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
+  if(h==='log')renderLog()};
+window.addEventListener('hashchange',route);
+home();route();
+}
+</script>
+</body>
+</html>
