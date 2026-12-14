@@ -81,28 +81,30 @@ pre,.scroll{overflow-x:auto}
   </div></section>
 
   <section id="v-setup" class="band" hidden><div class="card">
-    <h2>iPhone 設定：打開 IG 或 Threads 就先跳出挑戰</h2>
-    <p>用 iPhone 內建的「捷徑」App，設定一次大約 10 分鐘。動作名稱可能會因 iOS 版本略有不同。</p>
+    <h2>iPhone 設定：沒過關就回不去</h2>
+    <p>用 iPhone 內建的「捷徑」。這一版的重點是：<b>只有過關才會「放行」</b>，沒過關直接切回 IG 或 Threads，會再被帶回這裡。動作名稱可能會因 iOS 版本略有不同。</p>
+    <h3>A. 建立一個叫「放行」的捷徑（只做一次）</h3>
     <ol class="steps">
-      <li><b>先記下網址。</b>這個頁面的網址後面加上 <code>#ig</code> 或 <code>#threads</code>，例如 <code>https://你的帳號.github.io/stop-scrolling/#threads</code>。加了之後，紀錄會寫是從哪個 App 被攔下來的。</li>
-      <li><b>新增自動化。</b>「捷徑」→ 下方「自動化」→ 右上「＋」→「App」→ 選 Instagram、勾「已打開」→ 選「立即執行」→ 下一步 →「新增空白自動化」。</li>
-      <li><b>依序加入這些動作：</b>
+      <li>「捷徑」→ 下方「捷徑」分頁 → 右上「＋」新增捷徑，名稱改成 <code>放行</code>（一字不差）。</li>
+      <li>依序加入：
         <ol type="a">
-          <li>「取得檔案」：位置選「捷徑」資料夾，路徑打 <code>ig_last.txt</code>，關掉「找不到時顯示錯誤」。</li>
-          <li>「如果」：「檔案」「有任何值」。在這個「如果」裡面放：
-            <br>・「取得日期之間的時間」：從「檔案」到「目前日期」，單位選「分鐘」。
-            <br>・再一個「如果」：「日期之間的時間」「小於」<code>20</code>，裡面放「停止此捷徑」。</li>
-          <li>在最外層「結束如果」之後加「文字」，內容放變數「目前日期」；再加「儲存檔案」：存到「捷徑」資料夾，路徑 <code>ig_last.txt</code>，關掉「詢問儲存位置」，打開「覆寫」。</li>
-          <li>「打開 URL」：貼上結尾是 <code>#ig</code> 的網址。</li>
-          <li>（選用）「開始計時器」：<code>20</code> 分鐘。時間到手機會響，提醒你額度用完了。</li>
+          <li>「文字」：內容放變數「目前的日期」。</li>
+          <li>「儲存檔案」：存到「Shortcuts」資料夾，子路徑 <code>ig_last.txt</code>，關掉「詢問儲存位置」，打開「覆寫」。</li>
+          <li>「開始計時器」：<code>30</code> 分鐘。</li>
+          <li>「如果」：「捷徑輸入」「是」<code>ig</code>，裡面放「打開 App：Instagram」；「否則」裡面放「打開 App：Threads」。</li>
         </ol>
       </li>
-      <li><b>Threads 再做一次。</b>重複第 2、3 步，App 改選 Threads，最後的網址改成結尾 <code>#threads</code>。檔名一樣用 <code>ig_last.txt</code>，兩個 App 就會共用同一個額度。</li>
-      <li><b>改成你的額度。</b>兩個 <code>20</code> 就是你自訂的時間：過關後 20 分鐘內再開 IG 不會被攔，20 分鐘後計時器響。</li>
-      <li><b>測試。</b>打開 IG 或 Threads，應該會先被帶到這裡。過關後直接切回去就好。甩手機和開合跳第一次會問「動作與方向」權限，請按允許。</li>
     </ol>
-    <h3>這一版做不到的事（也是報告素材）</h3>
-    <p>iPhone 只讓捷徑知道「App 被打開了」，分不出你在 IG 看 Reels 還是回訊息，也不知道你在 App 裡待了多久，所以只能用「額度到了計時器響」來近似「滑太久就打斷」。</p>
+    <h3>B. 修改原本的兩個自動化（IG、Threads 各一個）</h3>
+    <ol class="steps">
+      <li>保留：「取得檔案」、兩層「如果」（介於 <code>-30</code> 和 <code>30</code> 就停止）。</li>
+      <li><b>刪掉</b>最外層「結束如果」之後的「文字」、「儲存檔案」、「開始計時器」。這些現在交給「放行」做。</li>
+      <li>只留最後的「打開 URL」（IG 用結尾 <code>#ig</code>，Threads 用 <code>#threads</code>）。</li>
+    </ol>
+    <h3>C. 測試</h3>
+    <p>打開 Threads → 被帶到這裡 → 先不要玩，直接切回 Threads，應該會再被帶回來。過關後按「回去滑」，Safari 會問要不要在「捷徑」打開，按「打開」，就會回到 Threads，30 分鐘內不再攔。</p>
+    <h3>這一版還是做不到的事（也是報告素材）</h3>
+    <p>iPhone 只讓捷徑知道「App 被打開了」，分不出你在 IG 看 Reels 還是回訊息，也不知道你在 App 裡待了多久，所以只能用「額度到了計時器響」來近似「滑太久就打斷」。另外，你永遠可以去「捷徑」把自動化關掉。</p>
   </div></section>
 </main>
 
@@ -114,8 +116,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('rg-log')||'[]')}catch(e){LOG=[]}
 const save=()=>{try{localStorage.setItem('rg-log',JSON.stringify(LOG))}catch(e){}};
-const NAMES={math:'國中數學',draw:'畫畫要夠像',jump:'開合跳 10 下',shake:'甩手機 30 秒',type:'打字懺悔',stare:'盯大便 30 秒'};
-const APPS={ig:'Instagram',threads:'Threads'};let APP='直接打開';
+const NAMES={math:'國中數學',draw:'畫畫要夠像',shake:'甩手機 30 秒',type:'打字懺悔',stare:'盯大便 30 秒'};
+const APPS={ig:'Instagram',threads:'Threads'};let APP='直接打開',APPKEY='';
 async function askMotion(){
   if(typeof DeviceMotionEvent==='undefined')return false;
   if(typeof DeviceMotionEvent.requestPermission==='function'){try{return(await DeviceMotionEvent.requestPermission())==='granted'}catch(e){return false}}
@@ -141,18 +143,22 @@ function home(){
   st.querySelectorAll('.chip').forEach(b=>b.onclick=()=>start(b.dataset.k));
 }
 function frame(title,sub,body){
-  st.innerHTML=`<p class="kicker">挑戰：${title}</p><h2>${sub}</h2><div id="cb">${body}</div><button class="link" id="skip">跳過（會被記錄下來喔）</button>`;
-  $('#skip').onclick=()=>finish('跳過');
+  st.innerHTML=`<p class="kicker">挑戰：${title}</p><h2>${sub}</h2><div id="cb">${body}</div><button class="link" id="skip">換一個挑戰（會記錄成跳過）</button><button class="link" id="quit">不想過關，我不滑了</button>`;
+  $('#skip').onclick=()=>{logE('跳過','換挑戰');const ks=Object.keys(NAMES).filter(k=>k!==cur.k);start(pick(ks))};
+  $('#quit').onclick=()=>{logE('放棄','不滑了');stopScreen()};
 }
-function start(k){stopAll();cur={k,t0:Date.now()};({math,draw:drawC,jump,shake,type:typeC,stare})[k]()}
-function finish(res){
+function logE(res,after){const e={t:Date.now(),app:APP,k:cur.k,res,sec:Math.round((Date.now()-cur.t0)/1000),after};LOG.push(e);save();return e}
+function stopScreen(){stopAll();st.innerHTML=`<h2 class="big">帥。</h2><p>這次算進「成功停下來」。把手機放下吧。</p><button class="btn" id="h">回首頁</button>`;$('#h').onclick=home}
+function start(k){stopAll();cur={k,t0:Date.now()};({math,draw:drawC,shake,type:typeC,stare})[k]()}
+function finish(){
   stopAll();
-  const e={t:Date.now(),app:APP,k:cur.k,res,sec:Math.round((Date.now()-cur.t0)/1000),after:'未選'};LOG.push(e);save();
-  const ok=res==='通過';
-  st.innerHTML=`<p class="kicker">${ok?'通關':'嗯……'}</p><h2 class="big">${ok?pick(['你的大腦暫時沒有爛掉。','恭喜，前額葉上線了。','剛剛那幾秒，注意力是你自己的。']):pick(['沒關係，軟弱也是一種數據。','已記錄，報告會用到的。'])}</h2>
-  <p>花了 ${e.sec} 秒。現在你想：</p><div class="row"><button class="btn" id="back">回去滑</button><button class="btn main" id="stop">不滑了，放下手機</button></div>`;
-  $('#back').onclick=()=>{e.after='回去滑';save();st.innerHTML=`<h2>好，切回去吧。</h2><p>額度用完時，計時器會再叫你。</p><button class="btn" id="h">回首頁</button>`;$('#h').onclick=home};
-  $('#stop').onclick=()=>{e.after='不滑了';save();st.innerHTML=`<h2 class="big">帥。</h2><p>這次算進「成功停下來」。</p><button class="btn" id="h">回首頁</button>`;$('#h').onclick=home};
+  const e=logE('通過','未選');
+  const url='shortcuts://run-shortcut?name='+encodeURIComponent('放行')+'&input=text&text='+encodeURIComponent(APPKEY);
+  st.innerHTML=`<p class="kicker">通關</p><h2 class="big">${pick(['你的大腦暫時沒有爛掉。','恭喜，前額葉上線了。','剛剛那幾秒，注意力是你自己的。'])}</h2>
+  <p>花了 ${e.sec} 秒。現在你想：</p><div class="row">${APPKEY?`<a class="btn" id="back" href="${url}" style="text-decoration:none;display:inline-flex;align-items:center">回去滑（放行 30 分鐘）</a>`:`<button class="btn" id="back">回去滑</button>`}<button class="btn main" id="stop">不滑了，放下手機</button></div>
+  <p class="small">${APPKEY?'按「回去滑」後，Safari 會問要不要在「捷徑」打開，按「打開」。':'這次不是從 IG 或 Threads 來的，直接切回去就好。'}</p>`;
+  $('#back').onclick=()=>{e.after='回去滑';save()};
+  $('#stop').onclick=()=>{e.after='不滑了';save();stopScreen()};
 }
 
 function math(){
@@ -216,32 +222,6 @@ function drawC(){
   };
 }
 
-function mkBeep(){let ac=null;try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
-  return{beep:f=>{if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);o.start();o.stop(ac.currentTime+.3)}catch(e){}},close:()=>{try{ac&&ac.close()}catch(e){}}}}
-function jump(){
-  frame('開合跳 10 下','手機拿在手上或放口袋，開始跳。',`<p class="huge" id="n">0</p><div class="row"><button class="btn main" id="s">開始（要允許動作感測）</button></div><p id="msg" class="small">每落地一次算一下，跳滿 10 下過關。</p>`);
-  $('#s').onclick=async()=>{
-    const au=mkBeep(),ok=await askMotion();
-    if(!ok){au.close();$('#msg').textContent=NOPERM+' 先改用跟拍子跳。';timers.push(setTimeout(()=>jumpBeat(),1800));return}
-    $('#s').hidden=true;let cnt=0,lastT=0;const n=$('#n');
-    const m=listenMotion(e=>{if(cnt>=10)return;const g=e.accelerationIncludingGravity||{},mag=Math.hypot(g.x||0,g.y||0,g.z||0),now=Date.now();
-      if(mag>17&&now-lastT>650){lastT=now;cnt++;n.textContent=cnt;au.beep(cnt>=10?880:520);if(cnt>=10)timers.push(setTimeout(()=>finish('通過'),500))}});
-    cleanup=()=>{m.stop();au.close()};
-    timers.push(setTimeout(()=>{if(!m.got()){$('#msg').textContent='讀不到感測器，改用跟拍子跳。';m.stop();timers.push(setTimeout(()=>jumpBeat(),1500))}},2500));
-  };
-}
-function jumpBeat(){
-  stopAll();
-  $('#cb').innerHTML=`<p class="huge" id="n">準備</p><div class="row"><button class="btn main" id="s">開始（會有聲音）</button></div><p class="small">跟著拍子跳，最後誠實回報。</p>`;
-  $('#s').onclick=()=>{
-    $('#s').hidden=true;const au=mkBeep(),beep=au.beep;cleanup=au.close;
-    let i=0;const n=$('#n');n.textContent='預備';
-    const iv=setInterval(()=>{i++;n.textContent=i;beep(i===10?880:520);
-      if(i>=10){clearInterval(iv);timers.push(setTimeout(()=>{$('#cb').innerHTML=`<h3>你真的有跳嗎？</h3><div class="row"><button class="btn main" id="y">有，跳了 10 下</button><button class="btn" id="no">沒有……</button></div>`;$('#y').onclick=()=>finish('通過');$('#no').onclick=()=>finish('沒跳')},900))}},1200);
-    timers.push(iv);
-  };
-}
-
 function shake(){
   frame('甩手機 30 秒','握緊手機用力甩，停下來就不算。',`<div class="bar"><i id="bar"></i></div><p class="huge" id="c">30</p><div class="row"><button class="btn main" id="s">開始（要允許動作感測）</button></div><p id="msg" class="small">握緊，別甩飛。</p>`);
   $('#s').onclick=async()=>{
@@ -274,7 +254,7 @@ function stare(){
   frame('盯大便 30 秒','什麼都不要碰，盯著它就好。',`<div class="stare">${POOP_SVG}</div><p class="huge" id="c">30</p><p id="msg" class="small">碰到螢幕或切走就重來。</p>`);
   let left=30;const c=$('#c');
   const reset=why=>{left=30;c.textContent=left;$('#msg').textContent=why};
-  const pd=e=>{if(e.target.id!=='skip')reset(pick(['你動了，重來。','手放下，重來。','這就叫抑制控制，重來。']))};
+  const pd=e=>{if(!e.target.closest('.link'))reset(pick(['你動了，重來。','手放下，重來。','這就叫抑制控制，重來。']))};
   const vc=()=>{if(document.hidden)reset('你偷偷切走了，重來。')};
   document.addEventListener('pointerdown',pd);document.addEventListener('visibilitychange',vc);
   cleanup=()=>{document.removeEventListener('pointerdown',pd);document.removeEventListener('visibilitychange',vc)};
@@ -298,7 +278,7 @@ $('#del').onclick=()=>{if(!delArm){delArm=true;$('#del').textContent='再按一�
   delArm=false;LOG=[];save();$('#del').textContent='清除紀錄';renderLog();$('#lm').textContent='紀錄已清除。'};
 
 const route=()=>{let h=(location.hash||'').slice(1);
-  if(APPS[h]){APP=APPS[h];h='play';home()}
+  if(APPS[h]){APP=APPS[h];APPKEY=h;h='play';home()}
   if(!['play','log','setup'].includes(h))h='play';
   ['play','log','setup'].forEach(v=>{$('#v-'+v).hidden=v!==h});
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
